@@ -18,6 +18,7 @@ class EntryScreen extends StatefulWidget {
 class _EntryScreenState extends State<EntryScreen> {
   final amountCtrl = TextEditingController();
   final nameCtrl = TextEditingController();
+  final noteCtrl = TextEditingController();
   String? category;
   String? pendingName;
   DateTime date = DateTime.now();
@@ -27,6 +28,7 @@ class _EntryScreenState extends State<EntryScreen> {
   void dispose() {
     amountCtrl.dispose();
     nameCtrl.dispose();
+    noteCtrl.dispose();
     super.dispose();
   }
 
@@ -41,15 +43,16 @@ class _EntryScreenState extends State<EntryScreen> {
   Future<void> _save() async {
     final app = context.read<AppState>();
     final amount = double.tryParse(amountCtrl.text.replaceAll(',', ''));
-    if (amount == null) return toast(context, 'Enter an amount of at least AED 0.01.', error: true);
+    if (amount == null) return toast(context, 'Enter an amount of at least $cur 0.01.', error: true);
     final c = category;
     if (c == null) return toast(context, 'Select a valid category.', error: true);
     final name = isRepayment(c) ? (pendingName ?? '') : (isNamed(c) ? nameCtrl.text : '');
     setState(() => saving = true);
     try {
-      await app.addTransaction(amount: amount, category: c, date: date, name: name);
+      await app.addTransaction(amount: amount, category: c, date: date, name: name, note: noteCtrl.text);
       amountCtrl.clear();
       nameCtrl.clear();
+      noteCtrl.clear();
       pendingName = null;
       if (mounted) toast(context, 'Saved successfully');
     } catch (e) {
@@ -68,7 +71,7 @@ class _EntryScreenState extends State<EntryScreen> {
       title: 'New entry',
       pinned: Panel(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('Amount (AED)', style: TextStyle(color: C.slate, fontSize: 12)),
+            Text('Amount ($cur)', style: const TextStyle(color: C.slate, fontSize: 12)),
             TextField(
               controller: amountCtrl,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
@@ -125,7 +128,7 @@ class _EntryScreenState extends State<EntryScreen> {
               for (final p in pending)
                 ChoiceChip(
                   showCheckmark: false,
-                  label: Text('${p.name} · AED ${aed(p.amount)}'),
+                  label: Text('${p.name} · $cur ${aed(p.amount)}'),
                   selected: pendingName == p.name,
                   selectedColor: C.chip,
                   backgroundColor: Colors.white,
@@ -134,7 +137,20 @@ class _EntryScreenState extends State<EntryScreen> {
                 ),
             ]),
         ],
-        const SizedBox(height: 24),
+        const SizedBox(height: 16),
+        TextField(
+          controller: noteCtrl,
+          maxLength: 200,
+          minLines: 1,
+          maxLines: 3,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: deco('Note (optional)').copyWith(
+            hintText: 'Add a special note for this entry',
+            alignLabelWithHint: true,
+            prefixIcon: const Icon(Icons.sticky_note_2_outlined, color: C.slate),
+          ),
+        ),
+        const SizedBox(height: 8),
         SizedBox(
           height: 56,
           child: FilledButton(
@@ -146,7 +162,7 @@ class _EntryScreenState extends State<EntryScreen> {
           ),
         ),
         const SizedBox(height: 10),
-        const Center(child: Text('Saved to your Excel workbook on this device.', style: TextStyle(color: C.slate, fontSize: 12))),
+        const Center(child: Text('Saved to your Google Sheet.', style: TextStyle(color: C.slate, fontSize: 12))),
       ],
     );
   }

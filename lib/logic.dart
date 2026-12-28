@@ -123,7 +123,7 @@ String validateDebt(List<Txn> h, String category, String day, String name, int a
       if (t.category == pair.subtract) pending -= t.amount;
     }
     if (amount > pending) {
-      throw FormatException('Amount exceeds pending balance of AED ${aed(max(0, pending))} for this date.');
+      throw FormatException('Amount exceeds pending balance of $cur ${aed(max(0, pending))} for this date.');
     }
     final probe = Txn(date: DateTime.parse(day), category: category, amount: amount, savedAt: DateTime.now(), name: fixed);
     if (!_timelineOk([...h, probe], pair, key)) {

@@ -49,7 +49,7 @@ class _DebtsScreenState extends State<DebtsScreen> {
           color: color,
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(payable ? 'Money you owe — closing pending' : 'Money owed to you — closing pending', style: const TextStyle(color: Colors.white70, fontSize: 13)),
-            Text('AED ${aed(total)}', style: const TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.w800)),
+            Text('$cur ${aed(total)}', style: const TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.w800)),
           ]),
         ),
         const SizedBox(height: 14),
@@ -109,7 +109,7 @@ class _DebtCardState extends State<_DebtCard> {
             ]),
           ),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text('AED ${aed(t.amount)}', style: TextStyle(fontWeight: FontWeight.w800, color: c)),
+            Text('$cur ${aed(t.amount)}', style: TextStyle(fontWeight: FontWeight.w800, color: c)),
             Text('Pending ${aed(balance)}', style: const TextStyle(fontSize: 11, color: C.slate)),
           ]),
         ]),

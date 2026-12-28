@@ -9,6 +9,9 @@ const categories = <String>[
   'Lend', 'Received Repayment',
 ];
 
+/// Currency code shown next to amounts. Set from the chosen country (see AppState.setCountry).
+String cur = 'AED';
+
 class Pair {
   final String add, subtract;
   const Pair(this.add, this.subtract);
@@ -47,11 +50,11 @@ List<String> allMonths() => [for (var y = 2020; y <= 2040; y++) for (var m = 1; 
 
 class Txn {
   final DateTime date;
-  final String category, name, day, month, key;
+  final String category, name, day, month, key, note;
   final int amount; // cents
   final int row; // row number in the Google Sheet (0 = unknown)
   final DateTime savedAt;
-  Txn({required this.date, required this.category, required this.amount, required this.savedAt, required String name, this.row = 0})
+  Txn({required this.date, required this.category, required this.amount, required this.savedAt, required String name, this.row = 0, this.note = ''})
       : name = cleanName(name),
         key = nameKey(name),
         day = dayKey(date),

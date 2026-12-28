@@ -52,6 +52,14 @@ class SessionStore {
     await p.remove(_name);
   }
 
+  // ---- primary country / currency ----
+  Future<String?> loadCountry() async => (await SharedPreferences.getInstance()).getString('country_iso');
+
+  Future<void> saveCountry(String iso) async {
+    final p = await SharedPreferences.getInstance();
+    await p.setString('country_iso', iso);
+  }
+
   // ---- "Remember password" (kept in secure storage, not in plain preferences) ----
   Future<Credentials?> loadCredentials() async {
     try {

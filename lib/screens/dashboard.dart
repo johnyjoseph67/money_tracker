@@ -39,7 +39,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             const SizedBox(height: 4),
             FittedBox(
               fit: BoxFit.scaleDown,
-              child: Text('AED ${aed(cash.closing)}', style: TextStyle(color: cash.closing < 0 ? const Color(0xFFFCA5A5) : Colors.white, fontSize: 34, fontWeight: FontWeight.w800)),
+              child: Text('$cur ${aed(cash.closing)}', style: TextStyle(color: cash.closing < 0 ? const Color(0xFFFCA5A5) : Colors.white, fontSize: 34, fontWeight: FontWeight.w800)),
             ),
             const SizedBox(height: 18),
             Row(children: [
@@ -76,14 +76,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ]),
         const SizedBox(height: 16),
         _Chart('Spending mix', SpendDonut(cash)),
-        // _Chart(
-        //   'Cash flow this month',
-        //   MiniBars(
-        //     labels: const ['Salary', 'In', 'Spent', 'Out', 'Cash'],
-        //     values: [cash.salary / 100, cash.received / 100, cash.expenses / 100, cash.paid / 100, cash.closing / 100],
-        //     colors: const [C.teal, C.green, C.red, C.orange, C.blue],
-        //   ),
-        // ),
+        _Chart(
+          'Cash flow this month',
+          MiniBars(
+            labels: const ['Salary', 'In', 'Spent', 'Out', 'Cash'],
+            values: [cash.salary / 100, cash.received / 100, cash.expenses / 100, cash.paid / 100, cash.closing / 100],
+            colors: const [C.teal, C.green, C.red, C.orange, C.blue],
+          ),
+        ),
         _Chart('12-month trend', TrendLines(history: app.history, salaries: app.salaries, initial: app.initial, month: month)),
         _Chart(
           'Pending balances',

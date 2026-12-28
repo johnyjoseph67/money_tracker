@@ -22,7 +22,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Delete entry?'),
-        content: Text('${t.category} · AED ${aed(t.amount)} on ${DateFormat('dd MMM yyyy').format(t.date)}'),
+        content: Text('${t.category} · $cur ${aed(t.amount)} on ${DateFormat('dd MMM yyyy').format(t.date)}'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
           FilledButton(style: FilledButton.styleFrom(backgroundColor: C.red), onPressed: () => Navigator.pop(ctx, true), child: const Text('Delete')),
@@ -89,7 +89,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
               style: const TextStyle(color: C.slate, fontSize: 12),
             ),
           ),
-          if (filter != null && rows.isNotEmpty) Text('Total AED ${aed(total)}', style: TextStyle(color: catColor(filter!), fontSize: 13, fontWeight: FontWeight.w800)),
+          if (filter != null && rows.isNotEmpty) Text('Total $cur ${aed(total)}', style: TextStyle(color: catColor(filter!), fontSize: 13, fontWeight: FontWeight.w800)),
         ]),
         const SizedBox(height: 8),
         if (rows.isEmpty)
@@ -126,6 +126,19 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(t.category, style: const TextStyle(fontWeight: FontWeight.w700, color: C.navy)),
                       Text('${DateFormat('dd MMM').format(t.date)}${t.name.isEmpty ? '' : ' · ${t.name}'}', style: const TextStyle(fontSize: 12, color: C.slate)),
+                      if (t.note.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                            decoration: BoxDecoration(color: const Color(0xFFFEF3C7), borderRadius: BorderRadius.circular(10)),
+                            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              const Padding(padding: EdgeInsets.only(top: 1), child: Icon(Icons.sticky_note_2_outlined, size: 14, color: Color(0xFFB45309))),
+                              const SizedBox(width: 6),
+                              Flexible(child: Text(t.note, maxLines: 3, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: Color(0xFF92400E)))),
+                            ]),
+                          ),
+                        ),
                     ]),
                   ),
                   Text(
@@ -140,4 +153,4 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
       ],
     );
   }
-} 
+}

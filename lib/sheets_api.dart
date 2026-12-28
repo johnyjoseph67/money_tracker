@@ -76,6 +76,7 @@ class SheetsApi {
       amount: (m['amount'] as num).round(),
       savedAt: DateTime.tryParse((m['savedAt'] ?? '') as String)?.toLocal() ?? date,
       name: (m['name'] ?? '') as String,
+      note: ((m['note'] ?? '') as String).trim(),
       row: (m['row'] as num).toInt(),
     );
   }

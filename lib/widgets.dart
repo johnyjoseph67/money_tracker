@@ -251,7 +251,7 @@ class _SalaryDialogState extends State<_SalaryDialog> {
                   decoration: InputDecoration(
                     border: InputBorder.none,
                     hintText: '0.00',
-                    prefixText: 'AED ',
+                    prefixText: '$cur ',
                     prefixStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: C.teal),
                     errorText: error,
                   ),
@@ -260,7 +260,7 @@ class _SalaryDialogState extends State<_SalaryDialog> {
             ),
             if (widget.current > 0) ...[
               const SizedBox(height: 10),
-              Text('Current salary: AED ${aed(widget.current)}', style: const TextStyle(fontSize: 12, color: C.slate)),
+              Text('Current salary: $cur ${aed(widget.current)}', style: const TextStyle(fontSize: 12, color: C.slate)),
             ],
             const SizedBox(height: 14),
             const Text('Quick add', style: TextStyle(fontSize: 12, color: C.slate)),

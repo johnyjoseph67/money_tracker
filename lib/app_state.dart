@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import 'currency.dart';
 import 'logic.dart';
 import 'models.dart';
 import 'session_store.dart';
@@ -17,6 +18,16 @@ class AppState extends ChangeNotifier {
   Account? account; // saved Web app URL + token
   Credentials? savedCredentials; // set when 'Remember password' was ticked
   bool get signedIn => user != null;
+
+  // primary country / currency
+  Country country = defaultCountry;
+
+  Future<void> setCountry(Country c) async {
+    country = c;
+    cur = c.currency; // used by every amount label
+    await _store.saveCountry(c.iso);
+    notifyListeners();
+  }
 
   // data
   List<Txn> history = [];
@@ -52,6 +63,8 @@ class AppState extends ChangeNotifier {
 
   /// App start: read the saved session; if signed in, load the data.
   Future<void> init() async {
+    country = countryByIso(await _store.loadCountry());
+    cur = country.currency;
     account = await _store.loadAccount();
     user = await _store.loadUser();
     savedCredentials = await _store.loadCredentials();
@@ -136,12 +149,12 @@ class AppState extends ChangeNotifier {
 
   Future<void> refresh() => _run(() async => _apply(await _api.call('load')));
 
-  Future<void> addTransaction({required double amount, required String category, required DateTime date, String name = ''}) async {
+  Future<void> addTransaction({required double amount, required String category, required DateTime date, String name = '', String note = ''}) async {
     final value = toCents(amount);
-    if (value <= 0) throw const FormatException('Enter an amount of at least AED 0.01.');
+    if (value <= 0) throw FormatException('Enter an amount of at least $cur 0.01.');
     if (!categories.contains(category)) throw const FormatException('Select a valid category.');
     final fixed = validateDebt(history, category, dayKey(date), name, value); // same rules as the sheet
-    await _run(() async => _apply(await _api.call('add', {'amount': value / 100, 'category': category, 'date': dayKey(date), 'name': fixed})));
+    await _run(() async => _apply(await _api.call('add', {'amount': value / 100, 'category': category, 'date': dayKey(date), 'name': fixed, 'note': note.trim()})));
   }
 
   Future<void> deleteTransaction(Txn t) async {

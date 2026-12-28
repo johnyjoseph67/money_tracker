@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:money_tracker/settings.dart';
 import 'package:provider/provider.dart';
 
 import 'app_info.dart';
 import 'app_state.dart';
+import 'screens/settings.dart';
 import 'theme.dart';
 
 /// Side sheet: profile, Sync, Settings, Log out and the version number.

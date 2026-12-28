@@ -53,7 +53,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
           color: C.teal,
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Text('Total expenses / savings', style: TextStyle(color: Color(0xFFCCFBF1), fontSize: 13)),
-            Text('AED ${aed(cash.expenses)}', style: const TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.w800)),
+            Text('$cur ${aed(cash.expenses)}', style: const TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.w800)),
           ]),
         ),
         const SizedBox(height: 16),

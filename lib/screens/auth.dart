@@ -166,7 +166,7 @@ class _LoginPageState extends State<LoginPage> {
               padding: EdgeInsets.fromLTRB(24, MediaQuery.of(context).padding.top + 48, 24, 72),
               decoration: const BoxDecoration(color: C.navy, borderRadius: BorderRadius.vertical(bottom: Radius.circular(40))),
               child: Column(children: [
-                ClipRRect(borderRadius: BorderRadius.circular(26), child: Image.asset('assets/icons/app_logo.png', width: 88, height: 88)),
+                ClipRRect(borderRadius: BorderRadius.circular(26), child: Image.asset('assets/icon/app_logo.png', width: 88, height: 88)),
                 const SizedBox(height: 16),
                 const Text('My Book', style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 6),
