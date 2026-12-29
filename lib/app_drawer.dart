@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import 'app_info.dart';
 import 'app_state.dart';
+import 'screens/report.dart';
 import 'screens/settings.dart';
 import 'theme.dart';
 
@@ -33,6 +34,12 @@ class AppDrawer extends StatelessWidget {
     final nav = Navigator.of(context);
     nav.pop();
     nav.push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
+  }
+
+  void _openReport(BuildContext context) {
+    final nav = Navigator.of(context);
+    nav.pop();
+    nav.push(MaterialPageRoute(builder: (_) => const ReportScreen()));
   }
 
   Future<void> _logout(BuildContext context) async {
@@ -107,6 +114,7 @@ class AppDrawer extends StatelessWidget {
               ]),
             ),
             _tile(icon: Icons.sync_rounded, title: 'Sync now', subtitle: synced, onTap: () => _sync(context)),
+            _tile(icon: Icons.picture_as_pdf_rounded, title: 'Report', subtitle: 'Monthly PDF report', onTap: () => _openReport(context)),
             _tile(icon: Icons.settings_rounded, title: 'Settings', subtitle: 'Initial cash, sign-in options', onTap: () => _openSettings(context)),
           ]),
         ),
