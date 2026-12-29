@@ -47,7 +47,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
           selected: selected,
           selectedColor: color,
           backgroundColor: Colors.white,
-          side: BorderSide.none,
+          side: selected ? BorderSide.none : const BorderSide(color: C.chipBorder, width: 1.4),
           labelStyle: TextStyle(color: selected ? Colors.white : C.navy, fontWeight: FontWeight.w600),
           onSelected: (_) => onTap(),
         ),
@@ -101,7 +101,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
           ),
         for (final t in rows)
           Padding(
-            padding: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.only(bottom: 8),
             child: Dismissible(
               key: ObjectKey(t),
               direction: DismissDirection.endToStart,

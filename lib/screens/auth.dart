@@ -18,8 +18,8 @@ InputDecoration _deco(String label, IconData icon, {Widget? suffix, String? hint
       filled: true,
       fillColor: Colors.white,
       contentPadding: const EdgeInsets.symmetric(vertical: 18),
-      border: _border(const Color(0xFFE2E8F0), 1.5),
-      enabledBorder: _border(const Color(0xFFE2E8F0), 1.5),
+      border: _border(C.border, 1.5),
+      enabledBorder: _border(C.border, 1.5),
       focusedBorder: _border(C.teal, 2),
     );
 

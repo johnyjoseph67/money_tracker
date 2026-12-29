@@ -93,7 +93,7 @@ class _EntryScreenState extends State<EntryScreen> {
               selected: cat == c,
               selectedColor: catColor(cat),
               backgroundColor: Colors.white,
-              side: BorderSide.none,
+              // side: cat == c ? BorderSide.none : const BorderSide(color: C.chipBorder, width: 1.4),
               labelStyle: TextStyle(color: cat == c ? Colors.white : C.navy, fontWeight: FontWeight.w600),
               onSelected: (_) => setState(() {
                 category = cat;
@@ -132,7 +132,7 @@ class _EntryScreenState extends State<EntryScreen> {
                   selected: pendingName == p.name,
                   selectedColor: C.chip,
                   backgroundColor: Colors.white,
-                  side: BorderSide.none,
+                  side: pendingName == p.name ? BorderSide.none : const BorderSide(color: C.chipBorder, width: 1.4),
                   onSelected: (_) => setState(() => pendingName = p.name),
                 ),
             ]),

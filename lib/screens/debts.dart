@@ -30,7 +30,7 @@ class _DebtsScreenState extends State<DebtsScreen> {
       title: 'Debts',
       pinned: Column(children: [
         MonthBar(month: month, onChanged: (m) => setState(() => month = m)),
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
         SizedBox(
           width: double.infinity,
           child: SegmentedButton<int>(
@@ -52,7 +52,7 @@ class _DebtsScreenState extends State<DebtsScreen> {
             Text('$cur ${aed(total)}', style: const TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.w800)),
           ]),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 8),
         if (rows.isEmpty) Panel(child: EmptyNote(payable ? 'No payable balance or activity.' : 'No receivable balance or activity.')),
         for (final r in rows)
           _DebtCard(
@@ -135,7 +135,7 @@ class _DebtCardState extends State<_DebtCard> {
     final hasRepayments = widget.entries.any((t) => t.category == widget.pair.subtract);
     final hint = widget.pair == payablePair ? 'settlements' : 'repayments received';
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.only(bottom: 8),
       child: Panel(
         padding: EdgeInsets.zero,
         child: Column(children: [
@@ -155,7 +155,7 @@ class _DebtCardState extends State<_DebtCard> {
                   if (hasRepayments)
                     AnimatedRotation(turns: open ? 0.5 : 0, duration: const Duration(milliseconds: 200), child: Icon(Icons.keyboard_arrow_down_rounded, color: color, size: 28)),
                 ]),
-                const SizedBox(height: 14),
+                const SizedBox(height:8),
                 Row(children: [
                   _Cell('Opening', aed(r.opening)),
                   _Cell(widget.addLabel, aed(r.added)),
