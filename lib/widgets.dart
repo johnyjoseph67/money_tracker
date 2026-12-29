@@ -39,10 +39,10 @@ class ScreenList extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
         children: [
-          if (pinned != null) Padding(padding: const EdgeInsets.fromLTRB(20, 16, 20, 12), child: pinned!),
+          if (pinned != null) Padding(padding: const EdgeInsets.fromLTRB(14, 16, 14, 12), child: pinned!),
           Expanded(
             child: ListView(
-              padding: EdgeInsets.fromLTRB(20, pinned == null ? 16 : 4, 20, 24),
+              padding: EdgeInsets.fromLTRB(14, pinned == null ? 16 : 4, 14, 24),
               children: children,
             ),
           ),
